@@ -1,180 +1,128 @@
+<div align="center">
+
 # 📈 Stock Price Prediction Using Machine Learning
 
-## 🎓 University AI Course Lab Final Project
+**A Streamlit web app that predicts prices for Amazon, Domino's, Bitcoin and Netflix with a Random Forest model and shows a 1 to 30 day forecast on an interactive chart.**
 
-This project was developed as the **Final Project** for our **University Artificial Intelligence (AI) Course Lab**.
-The project demonstrates the practical implementation of **Machine Learning** and **Deep Learning** techniques for predicting stock prices using historical market data.
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-RandomForest-F7931E?logo=scikitlearn&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-LSTM-FF6F00?logo=tensorflow&logoColor=white)
+![Plotly](https://img.shields.io/badge/Plotly-Charts-3F4F75?logo=plotly&logoColor=white)
 
-The main goal of this project is to apply AI concepts in a real-world financial prediction system while gaining hands-on experience in model training, data visualization, and web application deployment.
+🎓 *Final project for the University Artificial Intelligence (AI) Course Lab*
 
----
-
-
-
-## 📌 Project Overview
-
-This repository contains a machine learning-based stock price prediction system designed to forecast stock prices of multinational companies (MNCs) for the next **30 days**.
-
-The application uses historical stock market data and deep learning algorithms to analyze trends and generate predictions.
-A user-friendly interface built with **Streamlit** allows users to interact with the system easily and visualize prediction results in real time.
-
-The project includes:
-
-* 📊 Data preprocessing and cleaning
-* 🤖 Machine learning & deep learning model training
-* 📈 Stock trend visualization
-* 🌐 Interactive Streamlit web application
-* 🔮 Future stock price prediction
+</div>
 
 ---
+
+## 📌 Overview
+
+This project applies machine learning to historical market data to forecast asset prices. It uses a dataset of daily prices for **four assets** from **May 2013 to May 2019**:
+
+| Ticker | Asset |
+|---|---|
+| `AMZN` | Amazon |
+| `DPZ` | Domino's Pizza |
+| `BTC` | Bitcoin |
+| `NFLX` | Netflix |
+
+You pick an asset, choose how many days ahead to forecast, and the app trains a model, reports its validation error, and plots the last three years of history next to the forecast.
 
 ## ✨ Features
 
-* Predict stock prices for the next 30 days
-* Visualize historical stock price trends
-* Interactive and responsive Streamlit UI
-* Real-time prediction visualization
-* Machine learning-based forecasting system
-* Easy-to-use web interface
+- 🎯 **Choose the target asset**: AMZN, DPZ, BTC or NFLX
+- 🗓️ **Forecast horizon slider**: 1 to 30 days, in the sidebar
+- 🤖 **Random Forest regression** (100 trees) trained when the app starts
+- 📏 **Validation score**: mean squared error on a 20% hold-out set
+- 📈 **Interactive Plotly chart**: three years of history (solid line) plus forecast (dashed line)
+- 🧪 **LSTM building blocks**: `model.py` contains Keras helpers for a deep learning version
 
----
+## 🧠 How It Works
 
-## 🛠️ Technologies Used
+```text
+stock_data.csv ──► features (DPZ, BTC, NFLX prices) ──► RandomForestRegressor ──► target price
+                                                              │
+                                                              ├─► validation MSE (80/20 split)
+                                                              └─► N-day forecast ──► Plotly chart
+```
 
-The project utilizes the following technologies and libraries:
+1. **Load** `stock_data.csv` and index it by date.
+2. **Features**: the prices of DPZ, BTC and NFLX are used to predict the chosen target column.
+3. **Train / validate**: an 80/20 train-test split and a `RandomForestRegressor`.
+4. **Forecast**: predictions for the next N days are plotted after the last known date.
 
-* **Python**
-* **Streamlit**
-* **Pandas**
-* **NumPy**
-* **Scikit-learn**
-* **TensorFlow**
-* **Matplotlib**
+`model.py` also provides an **LSTM pipeline** (60-day sliding window, two LSTM layers with dropout, RMSE metric) that you can use to experiment with deep learning.
 
----
+> ⚠️ This is an educational project. Forecasts are not financial advice.
 
-## ⚙️ Setup and Installation
+## 🛠️ Tech Stack
 
-To run this project locally, follow the steps below:
+| Layer | Tools |
+|---|---|
+| Language | Python |
+| Web UI | Streamlit |
+| Data | Pandas, NumPy |
+| Machine learning | scikit-learn (Random Forest) |
+| Deep learning | TensorFlow / Keras (LSTM) |
+| Visualization | Plotly, Matplotlib |
 
-### 1️⃣ Clone the Repository
+## 🚀 Getting Started
 
-```bash id="9rkqgb"
+```bash
+# 1. Clone the repository
 git clone https://github.com/MdFarhadHossenImon/Stock-Price-Prediction-Using-Machine-Learning.git
+cd Stock-Price-Prediction-Using-Machine-Learning/Stock-Price-Prediction-Using-Machine-Learning-main
 
-cd Stock-Price-Prediction-Using-Machine-Learning
-```
-
----
-
-### 2️⃣ Create a Virtual Environment
-
-```bash id="b6ikf8"
+# 2. Create and activate a virtual environment
 python -m venv env
-```
+source env/bin/activate        # Windows: env\Scripts\activate
 
-Activate the environment:
-
-#### Windows
-
-```bash id="f5gxyo"
-env\Scripts\activate
-```
-
-#### Linux / Mac
-
-```bash id="0ydzxh"
-source env/bin/activate
-```
-
----
-
-### 3️⃣ Install Dependencies
-
-```bash id="r5wk94"
+# 3. Install dependencies
 pip install -r requirements.txt
-```
 
----
-
-### 4️⃣ Run the Streamlit Application
-
-```bash id="z7j62o"
+# 4. Run the app (from inside this folder, so stock_data.csv is found)
 streamlit run main.py
 ```
 
----
+The app opens at **http://localhost:8501**.
+
+> 💡 Opening the repo in **GitHub Codespaces** sets everything up and starts the app for you through the included dev container.
 
 ## 📂 Project Structure
 
-```plaintext id="2ghgk4"
+```text
 Stock-Price-Prediction-Using-Machine-Learning/
-│
-├── dataset.csv              # Dataset used for training
-├── model.py                 # Machine learning model training script
-├── main.py                  # Streamlit web application
-├── requirements.txt         # Python dependencies
-├── README.md                # Project documentation
-└── .gitignore               # Ignored files
+├── .devcontainer/
+│   └── devcontainer.json          # Codespaces / VS Code dev container setup
+├── Stock-Price-Prediction-Using-Machine-Learning-main/
+│   ├── main.py                    # Streamlit app: training, forecast and chart
+│   ├── model.py                   # LSTM helpers: preprocess, build, train, predict, RMSE
+│   ├── stock_data.csv             # Daily prices for AMZN, DPZ, BTC, NFLX (2013 to 2019)
+│   └── requirements.txt           # Python dependencies
+└── README.md
 ```
-
----
-
-## 📊 Dataset
-
-The project uses historical stock market datasets for training and prediction purposes.
-Before training the model, the dataset undergoes preprocessing and normalization to improve prediction performance and accuracy.
-
----
-
-## 🤖 Machine Learning Workflow
-
-The project follows these major steps:
-
-1. Data Collection
-2. Data Cleaning & Preprocessing
-3. Feature Engineering
-4. Model Training using TensorFlow
-5. Prediction Generation
-6. Data Visualization
-7. Deployment with Streamlit
-
----
 
 ## 🔮 Future Scope
 
-Future improvements that can be added to the project:
+- 📡 Live data from a stock market API
+- 🔁 Recursive, time-aware forecasting with lagged features
+- 🤖 Wire the LSTM model into the web app and compare it with Random Forest
+- ☁️ Deploy to Streamlit Community Cloud
 
-* 📡 Integration with live stock market APIs
-* 📊 Advanced chart visualizations
-* 📈 Multiple stock comparison system
-* 🤖 More accurate AI prediction models
-* ☁️ Cloud deployment support
-* 📱 Mobile responsive optimization
+## 👨‍💻 Developers
 
----
-
-## 👨‍💻 Developer Information
-
-### Md Farhad Hossen Imon 
-
-📧 Gmail: Farhadimon2@gmail.com
-🔗 LinkedIn: https://www.linkedin.com/in/md-farhad-hossen-imon-403a25259/
-💻 GitHub: https://github.com/MdFarhadHossenImon
-
-### Md. Iftaker Hossain
-
-📧 Gmail: mdhamim591@gmail.com
-🔗 LinkedIn: https://www.linkedin.com/in/ifhhamim/
-💻 GitHub: https://github.com/ifhhamim
-
+| Name | Email | LinkedIn | GitHub |
+|---|---|---|---|
+| **Md Farhad Hossen Imon** | Farhadimon2@gmail.com | [LinkedIn](https://www.linkedin.com/in/md-farhad-hossen-imon-403a25259/) | [@MdFarhadHossenImon](https://github.com/MdFarhadHossenImon) |
+| **Md. Iftaker Hossain** | mdhamim591@gmail.com | [LinkedIn](https://www.linkedin.com/in/ifhhamim/) | [@ifhhamim](https://github.com/ifhhamim) |
 
 ## 📜 License
 
 This project is licensed under the MIT License.
 
----
+<div align="center">
 
-## ⭐ Support
+⭐ If you found this project useful, please give it a star!
 
-If you like this project, consider giving it a ⭐ on GitHub and sharing your feedback.
+</div>
