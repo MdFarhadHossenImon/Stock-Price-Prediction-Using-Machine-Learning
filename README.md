@@ -12,6 +12,10 @@
 
 🎓 *Final project for the University Artificial Intelligence (AI) Course Lab*
 
+### 🚀 [Open the live demo](https://mdfarhadhossenimon.netlify.app/stock-prediction/)
+
+Runs in your browser. The first load takes about 30 seconds.
+
 </div>
 
 ---
@@ -100,6 +104,7 @@ Stock-Price-Prediction-Using-Machine-Learning/
 │   ├── model.py                   # LSTM helpers: preprocess, build, train, predict, RMSE
 │   ├── stock_data.csv             # Daily prices for AMZN, DPZ, BTC, NFLX (2013 to 2019)
 │   └── requirements.txt           # Python dependencies
+├── index.html                     # Runs the app in the browser with stlite
 └── README.md
 ```
 
@@ -108,7 +113,6 @@ Stock-Price-Prediction-Using-Machine-Learning/
 - 📡 Live data from a stock market API
 - 🔁 Recursive, time-aware forecasting with lagged features
 - 🤖 Wire the LSTM model into the web app and compare it with Random Forest
-- ☁️ Deploy to Streamlit Community Cloud
 
 ## 👨‍💻 Developers
 

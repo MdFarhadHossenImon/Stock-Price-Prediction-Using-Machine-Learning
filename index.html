@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stock Price Prediction</title>
+  <meta name="description" content="Random Forest stock price prediction dashboard running in the browser.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css">
+</head>
+<body>
+  <noscript>This app needs JavaScript.</noscript>
+  <div id="root"></div>
+  <!-- Runs the Streamlit app inside the browser with stlite, so no server is needed. -->
+  <script type="module">
+    import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js";
+
+    mount({
+      entrypoint: "main.py",
+      streamlitConfig: { "client.toolbarMode": "viewer" },
+      requirements: ["pandas", "scikit-learn", "matplotlib", "plotly"],
+      files: {
+        "main.py": { url: "./Stock-Price-Prediction-Using-Machine-Learning-main/main.py" },
+        "stock_data.csv": { url: "./Stock-Price-Prediction-Using-Machine-Learning-main/stock_data.csv" },
+      },
+    }, document.getElementById("root"));
+  </script>
+</body>
+</html>
